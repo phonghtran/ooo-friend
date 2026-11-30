@@ -63,7 +63,7 @@
 >
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <div
-    class="w-full max-w-md rounded-t-2xl bg-white p-6 shadow-xl sm:rounded-2xl"
+    class="w-full max-w-md rounded-t-2xl bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-xl sm:rounded-2xl sm:pb-6"
     onclick={(e) => e.stopPropagation()}
     role="dialog"
     aria-modal="true"
@@ -81,7 +81,7 @@
           bind:value={person}
           placeholder="e.g. Alex"
           autocomplete="off"
-          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+          class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 sm:py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
         />
       </div>
 
@@ -92,7 +92,7 @@
             id="start"
             type="date"
             bind:value={start}
-            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 sm:py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
           />
         </div>
         <div>
@@ -102,7 +102,7 @@
             type="date"
             min={start}
             bind:value={end}
-            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 sm:py-2 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200"
           />
         </div>
       </div>
@@ -118,14 +118,14 @@
         <button
           onclick={() => (confirmingDelete = false)}
           disabled={saving}
-          class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+          class="rounded-lg px-4 py-2.5 text-sm sm:py-2 font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
         >
           Keep
         </button>
         <button
           onclick={remove}
           disabled={saving}
-          class="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+          class="rounded-lg bg-rose-600 px-4 py-2.5 text-sm sm:py-2 font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
         >
           {saving ? "Deleting…" : "Delete"}
         </button>
@@ -136,7 +136,7 @@
           <button
             onclick={() => (confirmingDelete = true)}
             disabled={saving}
-            class="mr-auto rounded-lg px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50 disabled:opacity-50"
+            class="mr-auto rounded-lg px-3 py-2.5 text-sm font-medium text-rose-600 sm:py-2 hover:bg-rose-50 disabled:opacity-50"
           >
             Delete
           </button>
@@ -144,14 +144,14 @@
         <button
           onclick={onClose}
           disabled={saving}
-          class="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50 {editing ? '' : 'ml-auto'}"
+          class="rounded-lg px-4 py-2.5 text-sm sm:py-2 font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50 {editing ? '' : 'ml-auto'}"
         >
           Cancel
         </button>
         <button
           onclick={save}
           disabled={saving}
-          class="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+          class="rounded-lg bg-sky-600 px-4 py-2.5 text-sm sm:py-2 font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
         >
           {saving ? "Saving…" : editing ? "Save" : "Add trip"}
         </button>

@@ -46,7 +46,78 @@
   );
 
   const cols = `repeat(${DAYS}, minmax(2rem, 1fr))`;
+
+  // Mobile agenda: every current/future trip, grouped.
+  const SOON_DAYS = 30;
+  const soonCutoff = fmt(addDays(new Date(), SOON_DAYS));
+  const upcoming = $derived(
+    events
+      .filter((e) => e.end >= today)
+      .sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0))
+  );
+  const groups = $derived([
+    { title: "Away now", items: upcoming.filter((e) => e.start <= today) },
+    {
+      title: "Leaving soon",
+      items: upcoming.filter((e) => e.start > today && e.start <= soonCutoff),
+    },
+    { title: "Later", items: upcoming.filter((e) => e.start > soonCutoff) },
+  ].filter((g) => g.items.length));
+
+  function daysUntil(dateStr) {
+    return Math.round((parse(dateStr) - parse(today)) / 86400000);
+  }
+  function plural(n, word) {
+    return `${n} ${word}${n === 1 ? "" : "s"}`;
+  }
+  function status(e) {
+    if (e.start <= today) {
+      const back = daysUntil(e.end) + 1;
+      return back === 1 ? "back tomorrow" : `back in ${plural(back, "day")}`;
+    }
+    const n = daysUntil(e.start);
+    return n === 1 ? "leaves tomorrow" : `leaves in ${plural(n, "day")}`;
+  }
 </script>
+
+<!-- Mobile: agenda list -->
+<div class="sm:hidden">
+  <h2 class="px-1 pb-4 text-xl font-semibold text-slate-900">Upcoming</h2>
+  {#if groups.length === 0}
+    <div class="rounded-lg border border-dashed border-slate-300 py-16 text-center text-slate-400">
+      No upcoming trips. Tap + to add one.
+    </div>
+  {:else}
+    <div class="space-y-6">
+      {#each groups as g (g.title)}
+        <section>
+          <h3 class="px-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            {g.title} <span class="font-normal">· {g.items.length}</span>
+          </h3>
+          <div class="mt-2 space-y-1.5">
+            {#each g.items as e (e.id)}
+              {@const c = colorFor(e.person)}
+              <button
+                onclick={() => onEdit(e)}
+                class="flex min-h-14 w-full items-center gap-3 rounded-xl bg-white px-3 py-2.5 text-left shadow-sm ring-1 ring-slate-200 active:bg-slate-50"
+              >
+                <span class="h-9 w-1.5 shrink-0 rounded-full {c.dot}"></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate font-semibold text-slate-800">{e.person}</span>
+                  <span class="block text-sm text-slate-400">{formatRange(e.start, e.end)}</span>
+                </span>
+                <span class="shrink-0 text-xs font-medium text-slate-500">{status(e)}</span>
+              </button>
+            {/each}
+          </div>
+        </section>
+      {/each}
+    </div>
+  {/if}
+</div>
+
+<!-- Desktop: bar timeline -->
+<div class="hidden sm:block">
 
 <div class="flex items-center justify-between px-1 pb-4">
   <h2 class="text-xl font-semibold text-slate-900">Timeline</h2>
@@ -129,3 +200,4 @@
     {/each}
   </div>
 {/if}
+</div>
