@@ -84,7 +84,7 @@
         >
       </div>
       <div class="mt-0.5 space-y-0.5">
-        {#each list.slice(0, list.length - 1) as e (e.id)}
+        {#each list as e (e.id)}
           {@const c = colorFor(e.person)}
           <div
             role="button"
